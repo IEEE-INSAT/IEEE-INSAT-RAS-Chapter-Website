@@ -15,7 +15,6 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as JoinRouteImport } from './routes/join'
-import { Route as PartnersRouteImport } from './routes/partners'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,11 +46,6 @@ const JoinRoute = JoinRouteImport.update({
   path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PartnersRoute = PartnersRouteImport.update({
-  id: '/partners',
-  path: '/partners',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,7 +54,6 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
-  '/partners': typeof PartnersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -69,7 +62,6 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
-  '/partners': typeof PartnersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,24 +71,13 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/impact': typeof ImpactRoute
   '/join': typeof JoinRoute
-  '/partners': typeof PartnersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/about' | '/contact' | '/events' | '/impact' | '/join' | '/partners'
+  fullPaths: '/' | '/about' | '/contact' | '/events' | '/impact' | '/join'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    '/' | '/about' | '/contact' | '/events' | '/impact' | '/join' | '/partners'
-  id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/contact'
-    | '/events'
-    | '/impact'
-    | '/join'
-    | '/partners'
+  to: '/' | '/about' | '/contact' | '/events' | '/impact' | '/join'
+  id: '__root__' | '/' | '/about' | '/contact' | '/events' | '/impact' | '/join'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,7 +87,6 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   ImpactRoute: typeof ImpactRoute
   JoinRoute: typeof JoinRoute
-  PartnersRoute: typeof PartnersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -153,13 +133,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/partners': {
-      id: '/partners'
-      path: '/partners'
-      fullPath: '/partners'
-      preLoaderRoute: typeof PartnersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -170,7 +143,6 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   ImpactRoute: ImpactRoute,
   JoinRoute: JoinRoute,
-  PartnersRoute: PartnersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

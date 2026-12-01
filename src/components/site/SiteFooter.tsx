@@ -20,8 +20,7 @@ export function SiteFooter() {
         <address className="not-italic">
           <p className="label-mono text-amber">Contact</p>
           <p className="mt-3 text-sm text-paper/80">{contact.address}</p>
-          <p className="mt-2 text-sm"><a className="hover:text-amber" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></p>
-          <p className="mt-1 text-sm"><a className="hover:text-amber" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          <p className="mt-2 text-sm"><a className="hover:text-amber" href={`mailto:${contact.email}`}>{contact.email}</a></p>
           <p className="mt-3 flex gap-4 label-mono">{socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-amber">{s.label} ↗</a>)}</p>
         </address>
       </div>

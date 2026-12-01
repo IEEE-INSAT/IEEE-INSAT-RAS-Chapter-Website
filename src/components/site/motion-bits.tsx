@@ -65,11 +65,3 @@ export function SectionTag({ n, children, className }: { n: string; children: st
     </div>
   );
 }
-
-export function ToConfirm({ className }: { className?: string }) {
-  return (
-    <span className={cn("inline-block border border-dashed border-current px-1.5 py-0.5 label-mono !text-[0.6rem] opacity-70", className)} title="This figure comes from the current site and must be confirmed before publication">
-      To confirm
-    </span>
-  );
-}

@@ -5,7 +5,7 @@ import { PageHero, Block, H2 } from "@/components/site/PageHero";
 import { KineticHeadline, SectionTag } from "@/components/site/motion-bits";
 import { RasLink, RasAnchor } from "@/components/site/RasButton";
 import { Schematic } from "@/components/site/Schematic";
-import { contact, domains, joinFaq, photos } from "@/content/site";
+import { contact, domains, joinFaq, photos, socials } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/join")({
@@ -24,20 +24,20 @@ export const Route = createFileRoute("/join")({
 
 const explore = {
   Technical: ["Mobile robots", "Embedded firmware", "PCB design", "Computer vision", "CAD & fabrication", "Control systems", "Competition teams"],
-  "Non-technical": ["Event organisation", "Communication & media", "Design", "Partnerships & sponsoring", "Human resources", "Training coordination"],
+  "Non-technical": ["Event organisation", "Logistics", "Communication & media", "Design", "Partnerships & sponsoring", "Human resources", "Training coordination"],
 };
 const journey = [
-  { k: "Discover", d: "Come to an open session or IEEE Day and meet the chapter." },
+  { k: "Discover", d: "Meet the chapter at Integration Day, IEEE Day or an Open Work Day." },
   { k: "Learn", d: "Workshops and training take you from your first circuit to real skills." },
   { k: "Build", d: "Join a project team and turn ideas into working robots." },
-  { k: "Compete", d: "Represent INSAT at competitions like Eurobot and NXP Cup." },
+  { k: "Compete", d: "Race in internal competitions, then represent INSAT at EUROBOT." },
   { k: "Lead", d: "Run events, mentor newcomers and take a seat on the board." },
 ];
 const gains = [
   { k: "Learning", d: "Hands-on workshops, from your first circuit to competition-level skills." },
   { k: "Collaboration", d: "Teammates across years and specialities who help you unblock." },
-  { k: "Projects", d: "Real builds with real deadlines — Eurobot, NXP Cup, Micromouse." },
-  { k: "Events", d: "Organise and live National Robotics Week from the inside." },
+  { k: "Projects", d: "Real builds with real deadlines — EUROBOT robots and internal competitions." },
+  { k: "Events", d: "Organise National Robotics Week, the NXP Cup qualification and Micromouse from the inside." },
   { k: "Career", d: "Meet partners, speakers and the international IEEE network." },
 ];
 
@@ -47,7 +47,7 @@ function Join() {
   return (
     <>
       <PageHero n="06" label="Join us" title="No experience? Perfect. Start here." intro="RAS INSAT is where beginners become builders. If you're curious, there's a place for you — on the bench or behind the scenes." tone="purple">
-        <div className="mt-10"><RasAnchor href="#apply">Apply now</RasAnchor></div>
+        <div className="mt-10"><RasAnchor href="#apply">How to join</RasAnchor></div>
       </PageHero>
       <Block className="bg-card">
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -133,7 +133,10 @@ function Join() {
                 <li key={s} className="flex items-center gap-4"><span className="flex size-10 shrink-0 items-center justify-center border-2 border-ink bg-amber font-display font-bold">{i + 1}</span><span className="font-display text-xl font-bold">{s}</span></li>
               ))}
             </ol>
-            <p className="mt-6 border-2 border-dashed border-ink p-4 text-sm text-muted-foreground">Exact dates and steps for this year's recruitment will be published when the call opens.</p>
+            <p className="mt-6 border-l-4 border-amber pl-4 text-sm text-muted-foreground">Recruitment calls are announced on{" "}
+              {socials.map((s, i) => (
+                <span key={s.label}>{i > 0 && " and "}<a href={s.href} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-ieee">{s.label}</a></span>
+              ))}. You can write to us at any time of the year.</p>
           </div>
           <div>
             <SectionTag n="F">FAQ</SectionTag>
@@ -152,15 +155,21 @@ function Join() {
           </div>
         </div>
       </Block>
-      <section id="apply" className="relative scroll-mt-20 overflow-hidden bg-ink px-6 py-32 text-paper">
-        <img src={photos.tb12.src} alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
-        <div className="relative mx-auto max-w-7xl">
-          <SectionTag n="G" className="text-amber">Apply</SectionTag>
-          <KineticHeadline text="Your seat at the workbench is waiting." className="mt-8 max-w-5xl font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.9] tracking-tight" />
-          <div className="mt-12 flex flex-wrap gap-4">
-            <RasAnchor href={`mailto:${contact.email}?subject=${encodeURIComponent("I want to join IEEE RAS INSAT")}`} className="!px-8 !py-5 !text-base">Apply by email</RasAnchor>
-            <RasLink to="/contact" variant="paper">Ask a question first</RasLink>
+      <section id="apply" className="scroll-mt-20 bg-ink px-6 py-28 text-paper">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <SectionTag n="G" className="text-amber">Get in touch</SectionTag>
+            <KineticHeadline text="Your seat at the workbench is waiting." className="mt-8 max-w-4xl font-display text-[clamp(3rem,7vw,6.5rem)] font-extrabold leading-[0.9] tracking-tight" />
+            <p className="mt-8 max-w-xl text-paper/80">Tell us who you are, what you study and what you'd like to work on — technical or not. We'll reply with the next steps.</p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <RasAnchor href={`mailto:${contact.email}?subject=${encodeURIComponent("I want to join IEEE RAS INSAT")}`} className="!px-8 !py-5 !text-base">Write to join</RasAnchor>
+              <RasLink to="/contact" variant="paper">Ask a question first</RasLink>
+            </div>
           </div>
+          <figure className="border-2 border-paper bg-paper p-2 text-ink lg:col-span-4">
+            <img src={photos.integrationRas.src} alt={photos.integrationRas.alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <figcaption className="pt-2 label-mono !text-[0.6rem]">{photos.integrationRas.caption}</figcaption>
+          </figure>
         </div>
       </section>
     </>

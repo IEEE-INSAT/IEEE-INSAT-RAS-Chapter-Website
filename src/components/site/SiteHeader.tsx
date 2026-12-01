@@ -27,8 +27,8 @@ export function SiteHeader() {
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between border-2 border-ink bg-paper px-3 py-2 shadow-offset">
-        <Link to="/" className="flex items-center gap-2 bg-navy px-2 py-1" aria-label="IEEE RAS INSAT home">
-          <img src={media.rasLogoWhite} alt="IEEE Robotics and Automation Society INSAT" className="h-8 w-auto" />
+        <Link to="/" className="flex items-center gap-2 px-1 py-0.5" aria-label="IEEE RAS INSAT home">
+          <img src={media.rasLogoColor} alt="IEEE Robotics and Automation Society — INSAT Student Branch" className="h-10 w-auto" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -46,9 +46,6 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
-          <Link to="/partners" className="label-mono font-semibold underline decoration-2 underline-offset-4 hover:text-ieee">
-            Partner with us
-          </Link>
           <RasLink to="/join" className="!py-2">Join us</RasLink>
         </div>
         <button
@@ -79,7 +76,6 @@ export function SiteHeader() {
           ))}
           <li className="flex flex-wrap gap-3 p-5">
             <RasLink to="/join" onClick={() => setOpen(false)}>Join us</RasLink>
-            <RasLink to="/partners" variant="paper" onClick={() => setOpen(false)}>Partner with us</RasLink>
           </li>
         </ul>
       </div>

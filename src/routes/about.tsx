@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { PageHero, Block, H2 } from "@/components/site/PageHero";
-import { KineticHeadline, ScrollHighlight, SectionTag, ToConfirm } from "@/components/site/motion-bits";
+import { KineticHeadline, ScrollHighlight, SectionTag } from "@/components/site/motion-bits";
 import { RasLink, RasAnchor } from "@/components/site/RasButton";
 import { Schematic } from "@/components/site/Schematic";
-import { domains, photos } from "@/content/site";
-import { extraMedia, history, morePhotos, currentBoard, pastBoard, structure } from "@/content/pages";
+import { contact, domains } from "@/content/site";
+import { extraMedia, history, morePhotos, currentBoard, pastBoard, portraitSrc } from "@/content/pages";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/about")({
@@ -48,12 +48,14 @@ function About() {
 function WhoWeAre() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["3%", "-3%"]);
   return (
     <section id="s0" ref={ref} className="scroll-mt-28 border-b-2 border-ink bg-card">
-      <div className="relative h-[60vh] min-h-[22rem] overflow-hidden border-b-2 border-ink">
-        <motion.img style={{ y }} src={morePhotos.chapterGroup.src} alt={morePhotos.chapterGroup.alt} className="absolute inset-0 h-[116%] w-full object-cover" />
-        <p className="absolute bottom-4 left-4 border-2 border-ink bg-paper px-3 py-1 label-mono">{morePhotos.chapterGroup.caption}</p>
+      <div className="mx-auto max-w-7xl px-6 pt-20">
+        <motion.figure style={{ y }} className="border-2 border-ink bg-paper p-2 shadow-offset-lg">
+          <img src={morePhotos.chapterGroup.src} alt={morePhotos.chapterGroup.alt} width={1800} height={1200} className="aspect-[3/2] w-full object-cover" />
+          <figcaption className="pt-2 label-mono">{morePhotos.chapterGroup.caption}</figcaption>
+        </motion.figure>
       </div>
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-12">
         <SectionTag n="A" className="lg:col-span-3">Who we are</SectionTag>
@@ -171,7 +173,6 @@ function History() {
             <div className="self-end">
               <h3 className="font-display text-3xl font-bold">{h.title}</h3>
               <p className="mt-3 max-w-2xl text-lg opacity-90">{h.body}</p>
-              {h.toConfirm && <ToConfirm className="mt-4" />}
             </div>
           </motion.article>
         </AnimatePresence>
@@ -185,48 +186,62 @@ function History() {
 }
 
 function Team() {
+  const photo = currentBoard.photo;
+  // Portraits appear only once every member has one, so the grid never mixes faces and gaps.
+  const withPortraits = currentBoard.members.every((m) => m.portrait);
   return (
     <Block id="s4" className="bg-card">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
           <SectionTag n="E">Team & leadership</SectionTag>
           <H2 className="mt-6">Run by students, renewed every year.</H2>
-          <p className="mt-6 text-muted-foreground">An elected executive board leads the chapter each mandate, supported by members in technical teams and organising committees.</p>
-          <div className="mt-8 border-2 border-ink bg-paper">
-            <div className="flex items-center justify-between border-b-2 border-ink bg-ieee px-4 py-2 label-mono text-paper"><span>Current board</span><span>{currentBoard.mandate}</span></div>
-            <ul className="divide-y divide-ink/30">
-              {currentBoard.members.map((m) => (
-                <li key={m.name} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 transition-colors hover:bg-amber">
-                  <span className="font-display text-lg font-bold">{m.name}</span>
-                  <span className="label-mono text-muted-foreground">{m.role}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <img src={photos.teamGroup.src} alt={photos.teamGroup.alt} loading="lazy" className="mt-8 aspect-[4/3] w-full -rotate-1 border-2 border-ink object-cover shadow-offset" />
         </div>
-        <div className="lg:col-span-7">
-          <p className="label-mono">Organisational structure</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {structure.map((s, i) => (
-              <motion.span key={s} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className={cn("border-2 border-ink px-3 py-2 font-display font-bold", i < 2 ? "bg-ieee text-paper" : "bg-paper")}>{s}</motion.span>
-            ))}
-          </div>
-          <div className="mt-12 border-2 border-ink">
-            <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-4 py-2 label-mono text-paper"><span>Archive</span><span>Board {pastBoard.mandate}</span></div>
-            <ul className="divide-y divide-ink/30">
-              {pastBoard.members.map((m) => (
-                <li key={m.name} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 transition-colors hover:bg-amber">
-                  <span className="font-display text-lg font-bold">{m.name}</span>
-                  <span className="label-mono text-muted-foreground">{m.role}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">Past board as listed on the previous chapter website — kept as history, not the current team.</p>
-        </div>
+        <p className="text-muted-foreground lg:col-span-5">An elected executive bureau leads the chapter each mandate, supported by members in technical teams and organising committees. To reach the bureau, write to the chapter at <a href={`mailto:${contact.email}`} className="font-semibold text-ink underline decoration-2 underline-offset-4 hover:text-ieee">{contact.email}</a>.</p>
       </div>
+
+      <div className="mt-14 border-2 border-ink bg-paper shadow-offset-lg">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-ieee px-4 py-2 label-mono text-paper">
+          <span>{currentBoard.mandate}</span><span>{currentBoard.members.length} members</span>
+        </div>
+        {photo && (
+          <figure className="border-b-2 border-ink">
+            {/* Natural aspect ratio: never cropped, never stretched. */}
+            <img src={photo.src} alt={photo.alt} loading="lazy" className="block h-auto w-full" />
+          </figure>
+        )}
+        <ol className="grid gap-px bg-ink/80 sm:grid-cols-2 lg:grid-cols-4">
+          {currentBoard.members.map((m, i) => (
+            <motion.li key={m.name} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
+              className="bg-paper p-5 transition-colors hover:bg-amber">
+              {withPortraits && m.portrait && (
+                <img src={portraitSrc(m.portrait)} alt={`Portrait of ${m.name}, ${m.role}`} loading="lazy" width={800} height={1000} className="mb-4 aspect-[4/5] w-full border-2 border-ink object-cover" />
+              )}
+              <p className="label-mono text-ieee">{m.role}</p>
+              <p className="mt-2 font-display text-2xl font-bold leading-tight">{m.name}</p>
+              {m.expanded && <p className="mt-1 text-sm text-muted-foreground">{m.expanded}</p>}
+            </motion.li>
+          ))}
+          <li aria-hidden className="hidden bg-paper sm:block" />
+        </ol>
+      </div>
+
+      <details className="group mt-12 border-2 border-ink bg-card">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-ink px-4 py-3 label-mono text-paper">
+          <span>Previous bureaus · archive</span>
+          <span aria-hidden className="font-mono transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <div className="p-4 md:p-6">
+          <p className="label-mono text-muted-foreground">Board {pastBoard.mandate} — as listed on the previous chapter website</p>
+          <ul className="mt-4 grid gap-x-8 divide-y divide-ink/20 md:grid-cols-2 md:divide-y-0">
+            {pastBoard.members.map((m) => (
+              <li key={m.name} className="flex flex-wrap items-baseline justify-between gap-2 py-2 md:border-b md:border-ink/20">
+                <span className="font-display text-lg font-bold">{m.name}</span>
+                <span className="label-mono text-muted-foreground">{m.role}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
     </Block>
   );
 }

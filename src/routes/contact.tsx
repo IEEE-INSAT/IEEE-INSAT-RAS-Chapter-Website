@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionTag } from "@/components/site/motion-bits";
@@ -43,16 +43,14 @@ function Contact() {
               ))}
             </div>
             <div className="mt-6"><InquiryForm key={topic.k} subjectPrefix={topic.prefix} fields={topic.fields} /></div>
-            {topic.k === "Partnership" && <p className="mt-4 text-sm">See all options on the <Link to="/partners" className="underline">Partners page</Link>.</p>}
           </div>
           <aside className="space-y-6 lg:col-span-5">
             <div className="border-2 border-ink bg-navy p-6 text-paper shadow-offset-lg">
               <p className="label-mono text-amber">Find us</p>
               <p className="mt-3 font-display text-2xl font-bold">INSAT</p>
               <p className="text-paper/80">{contact.address}</p>
-              <p className="mt-6 label-mono text-amber">Write · Call</p>
+              <p className="mt-6 label-mono text-amber">Write to us</p>
               <a href={`mailto:${contact.email}`} className="mt-2 block font-mono hover:text-amber">{contact.email}</a>
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="mt-1 block font-mono hover:text-amber">{contact.phone}</a>
               <a href="https://ras-insat.ieee.tn/" target="_blank" rel="noreferrer" className="mt-1 block font-mono hover:text-amber">ras-insat.ieee.tn ↗</a>
             </div>
             <div className="border-2 border-ink bg-card p-6">
