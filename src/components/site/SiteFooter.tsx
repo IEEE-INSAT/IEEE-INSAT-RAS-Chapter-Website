@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { contact, media, nav, socials } from "@/content/site";
 
 export function SiteFooter() {

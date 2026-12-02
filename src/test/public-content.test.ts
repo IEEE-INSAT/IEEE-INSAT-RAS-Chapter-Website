@@ -17,7 +17,7 @@ function uiFiles(dir: string): string[] {
 const forbidden = [/to confirm/i, /to be supplied/i, /awaiting confirmation/i, /logo slot/i, /coming soon/i, /being confirmed/i, /placeholder/i, /lorem/i, /ToConfirm/];
 
 describe("Public site content", () => {
-  const files = [...uiFiles("src/routes"), ...uiFiles("src/components/home"), ...uiFiles("src/components/site")];
+  const files = [...uiFiles("src/pages"), ...uiFiles("src/components")];
 
   it.each(files)("%s contains no editorial notes or placeholders", (file) => {
     const src = readFileSync(file, "utf8").replace(/\{\/\*[\s\S]*?\*\/\}|\/\/.*$|\/\*[\s\S]*?\*\//gm, "");

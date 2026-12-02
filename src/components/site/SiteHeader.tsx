@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, NavLink } from "react-router";
 import { useEffect, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { media, nav } from "@/content/site";
@@ -34,13 +34,13 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.to}>
-                <Link
+                <NavLink
                   to={n.to}
-                  activeOptions={{ exact: true }}
-                  className="relative block px-3 py-2 label-mono !text-[0.72rem] font-semibold transition-colors hover:bg-ink hover:text-paper data-[status=active]:bg-amber"
+                  end
+                  className="relative block px-3 py-2 label-mono !text-[0.72rem] font-semibold transition-colors hover:bg-ink hover:text-paper aria-[current=page]:bg-amber"
                 >
                   {n.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>

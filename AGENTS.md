@@ -31,3 +31,6 @@ use the editor.
 
 - All chapter facts (stats, domains, projects, milestones, partners, contact) live in `src/content/site.ts`; items needing verification carry `toConfirm`/`resultsToConfirm` flags so unverified facts are never shown as confirmed.
 - Shared visual primitives live in `src/components/site/` (RasButton, PhotoCollage, motion-bits); home sections live in `src/components/home/`. Animations use `motion` and respect reduced motion.
+- The site is a static Vite + React Router single-page app (no SSR, no server code). Pages live in `src/pages/` and are registered in `src/routes.tsx`; each page sets its title and description with `usePageMeta`. `routes.tsx` also redirects the previous site's addresses (`/activities`, `/awards`, `/nrw`, ...) — keep those redirects.
+- Deployment: every push to `main` runs `.github/workflows/deploy.yml` (npm ci → test → build → FTP upload of `dist/` to `/ras-insat.ieee.tn/`). Keep `npm test` and `npm run build` passing; a failure blocks the deploy. `public/.htaccess` replaces the server's copy on each deploy and must keep the cPanel PHP block and the SPA fallback rules.
+- Use npm (`package-lock.json`); internal links use React Router's `Link` with `to="/page#section"`. `src/test/app-routing.test.tsx` checks every internal link and `#section` target.

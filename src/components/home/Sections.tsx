@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { domains, icraAward, keyFigures, media, milestones, photos, projects } from "@/content/site";
 import { Counter, KineticHeadline, ScrollHighlight, SectionTag } from "@/components/site/motion-bits";
 import { RasLink } from "@/components/site/RasButton";
@@ -13,8 +13,7 @@ export function IcraHighlight() {
   return (
     <section aria-label="Latest achievement" className="border-y-2 border-ink bg-crimson text-paper">
       <Link
-        to="/impact"
-        hash="icra-2026"
+        to="/impact#icra-2026"
         className="group mx-auto flex max-w-7xl items-center gap-5 px-6 py-5 focus-visible:outline-offset-[-6px] md:gap-8"
       >
         <img
@@ -179,7 +178,7 @@ export function Projects() {
           <p className="inline-block border-2 border-ink bg-paper px-2 py-1 label-mono font-bold">{p.role}</p>
           <h3 className="mt-4 font-display text-[clamp(3.5rem,10vw,9rem)] font-extrabold leading-[0.85] tracking-tighter">{p.name}</h3>
           <p className="mt-6 max-w-xl text-lg">{p.body}</p>
-          <RasLink to="/events" hash="competitions" variant="ink" className="mt-6">See in Events</RasLink>
+          <RasLink to="/events#competitions" variant="ink" className="mt-6">See in Events</RasLink>
         </div>
         {p.photo ? (
           <figure className="border-2 border-ink bg-paper p-2 shadow-offset">
@@ -270,7 +269,7 @@ export function RoboticsWeek() {
           <ul className="mt-6 flex flex-wrap gap-2 label-mono">
             {["Competitions", "Workshops", "Conferences", "Keynotes"].map((t) => <li key={t} className="border-2 border-paper/70 px-2 py-1">{t}</li>)}
           </ul>
-          <RasLink to="/events" hash="nrw" variant="primary" className="mt-8">Inside NRW</RasLink>
+          <RasLink to="/events#nrw" variant="primary" className="mt-8">Inside NRW</RasLink>
         </div>
         <motion.figure initial={{ y: 30, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="border-2 border-ink bg-paper p-2 text-ink shadow-offset-lg lg:col-span-7">
           <img src={photos.nrw8Community.src} alt={photos.nrw8Community.alt} loading="lazy" className="aspect-[16/9] w-full object-cover" />

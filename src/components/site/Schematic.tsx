@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import type { DomainShape } from "@/content/site";
 
@@ -6,11 +5,6 @@ const draw = { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1,
 
 /** Animated line-drawing technical schematic per domain. */
 export function Schematic({ shape }: { shape: DomainShape }) {
-  // Motion's pathLength attributes differ between server and client output; this SVG is
-  // purely decorative, so draw it after mount to avoid a hydration mismatch.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden />;
   return (
     <svg viewBox="0 0 200 200" className="h-full w-full" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
       <circle cx="100" cy="100" r="92" strokeDasharray="2 6" opacity="0.4" />
